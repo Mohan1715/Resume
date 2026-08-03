@@ -1,0 +1,86 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.container {
+    flex: 1;
+}
+
+.footer {
+    background-color: #343a40;
+    color: white;
+    padding: 1rem 0;
+    margin-top: auto; /* Pushes the footer to the bottom */
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.jumbotron {
+    background-color: #e9ecef;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: .3rem;
+}
+
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.card-title {
+    color: #343a40;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.badge {
+    font-size: 0.85em;
+    padding: 0.5em 0.75em;
+}
+
+/* Custom styles for Flash messages */
+.alert {
+    margin-top: 1rem;
+}
+
+/* Specific styling for analysis cards */
+.card.border-success .card-header {
+    background-color: #28a745 !important;
+}
+.card.border-info .card-header {
+    background-color: #17a2b8 !important;
+}
+.card.border-warning .card-header {
+    background-color: #ffc107 !important;
+}
+.card.border-primary .card-header {
+    background-color: #007bff !important;
+}
+.card.border-secondary .card-header {
+    background-color: #6c757d !important;
+}
+.card.border-danger .card-header {
+    background-color: #dc3545 !important;
+}
+
+/* Ensure icons are available (Bootstrap Icons) */
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css");

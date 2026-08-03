@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg p-4 mb-5 bg-body rounded">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Upload Your Resume & Job Description</h2>
+                    <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload_resume') }}">
+                        <div class="mb-4">
+                            <label for="resume_file" class="form-label fs-5">Upload Resume (PDF or DOCX)</label>
+                            <input class="form-control form-control-lg" type="file" id="resume_file" name="resume_file" accept=".pdf,.docx" required>
+                            <div class="form-text">Max file size: 16MB.</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="job_description" class="form-label fs-5">Paste Job Description</label>
+                            <textarea class="form-control" id="job_description" name="job_description" rows="10" placeholder="Paste the full job description here..." required minlength="50"></textarea>
+                            <div class="form-text">Provide a detailed job description for accurate compatibility analysis.</div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Analyze Resume</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

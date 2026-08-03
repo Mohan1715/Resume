@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">Your Resume History</h1>
+    {% if resumes %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Original Filename</th>
+                        <th scope="col">Uploaded At</th>
+                        <th scope="col">Job Description (Excerpt)</th>
+                        <th scope="col">ATS Score</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resume in resumes %}
+                        <tr>
+                            <th scope="row">{{ loop.index }}</th>
+                            <td>{{ resume.original_filename }}</td>
+                            <td>{{ resume.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ resume.job_description[:70] }}...</td>
+                            <td>
+                                {% if resume.analysis_result %}
+                                    <span class="badge bg-primary">{{ resume.get_analysis_result().ats_score }}%</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('analysis_result', resume_id=resume.id) }}" class="btn btn-sm btn-info me-2">View Details</a>
+                                <a href="{{ url_for('download_report', resume_id=resume.id) }}" class="btn btn-sm btn-outline-success">Download Report</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info" role="alert">
+            You haven't uploaded any resumes yet. Go to the <a href="{{ url_for('upload_resume') }}">Upload Page</a> to get started!
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Resume Analysis Result for <span class="fw-bold">{{ resume.original_filename }}</span></h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <p class="lead mb-0">Uploaded: {{ resume.uploaded_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                        <a href="{{ url_for('download_report', resume_id=resume.id) }}" class="btn btn-outline-primary">
+                            <i class="bi bi-download me-2"></i> Download Report
+                        </a>
+                    </div>
+                    
+                    <hr>
+
+                    <div class="mb-4">
+                        <h5>Job Description (Excerpt)</h5>
+                        <p class="text-muted fst-italic">{{ resume.job_description[:500] }}... <a href="#" data-bs-toggle="modal" data-bs-target="#jobDescriptionModal">Read More</a></p>
+
+                        <!-- Job Description Modal -->
+                        <div class="modal fade" id="jobDescriptionModal" tabindex="-1" aria-labelledby="jobDescriptionModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header bg-light">
+                                        <h5 class="modal-title" id="jobDescriptionModalLabel">Full Job Description</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>{{ resume.job_description }}</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if analysis %}
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-success">
+                                    <div class="card-header bg-success text-white">ATS Compatibility Score</div>
+                                    <div class="card-body text-center">
+                                        <h2 class="display-4 mb-0">{{ analysis.ats_score }}%</h2>
+                                        <p class="card-text text-muted">Higher score indicates better match.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-info">
+                                    <div class="card-header bg-info text-white">Matched Skills</div>
+                                    <div class="card-body">
+                                        {% if analysis.matched_skills %}
+                                            {% for skill in analysis.matched_skills %}
+                                                <span class="badge bg-success me-1 mb-1">{{ skill }}</span>
+                                            {% endfor %}
+                                        {% else %}
+                                            <p class="card-text">No specific skills matched directly.</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-header bg-warning text-white">Missing Skills (from Job Description)</div>
+                                    <div class="card-body">
+                                        {% if analysis.missing_skills %}
+                                            {% for skill in analysis.missing_skills %}
+                                                <span class="badge bg-danger me-1 mb-1">{{ skill }}</span>
+                                            {% endfor %}
+                                        {% else %}
+                                            <p class="card-text">All identified job description skills are present!</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="col-md-6">
+                                <div class="card border-primary">
+                                    <div class="card-header bg-primary text-white">Top Resume Keywords</div>
+                                    <div class="card-body">
+                                        {% if analysis.top_resume_keywords %}
+                                            {% for keyword in analysis.top_resume_keywords %}
+                                                <span class="badge bg-primary me-1 mb-1">{{ keyword }}</span>
+                                            {% endfor %}
+                                        {% else %}
+                                            <p class="card-text">No significant keywords identified.</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 border-secondary">
+                            <div class="card-header bg-secondary text-white">Extracted Education</div>
+                            <div class="card-body">
+                                {% if analysis.extracted_education %}
+                                    <ul>
+                                        {% for item in analysis.extracted_education %}
+                                            <li>{{ item }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="card-text">No education section identified or extracted.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 border-secondary">
+                            <div class="card-header bg-secondary text-white">Extracted Experience</div>
+                            <div class="card-body">
+                                {% if analysis.extracted_experience %}
+                                    <ul>
+                                        {% for item in analysis.extracted_experience %}
+                                            <li>{{ item }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="card-text">No experience section identified or extracted.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="card border-danger">
+                            <div class="card-header bg-danger text-white">Suggestions for Improvement</div>
+                            <div class="card-body">
+                                {% if analysis.suggestions %}
+                                    <ul>
+                                        {% for suggestion in analysis.suggestions %}
+                                            <li>{{ suggestion }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="card-text">No specific suggestions generated at this time.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    {% else %}
+                        <div class="alert alert-warning" role="alert">
+                            No analysis data available for this resume. Please ensure the file was uploaded correctly and try again.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

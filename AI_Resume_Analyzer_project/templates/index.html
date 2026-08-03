@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="jumbotron text-center bg-light p-5 rounded">
+        <h1 class="display-4">Welcome to AI Resume Analyzer!</h1>
+        <p class="lead">Unlock your career potential with AI-powered resume insights.</p>
+        <hr class="my-4">
+        <p>Upload your resume and a job description to get an instant ATS compatibility score, skill analysis, and personalized suggestions for improvement.</p>
+        <p class="lead">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Get Started</a>
+            <a class="btn btn-secondary btn-lg" href="{{ url_for('login') }}" role="button">Login</a>
+        </p>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Effortless Upload</h5>
+                    <p class="card-text">Easily upload your resume in PDF or DOCX format.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">AI-Powered Analysis</h5>
+                    <p class="card-text">Get detailed insights into your skills, education, and experience.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Actionable Feedback</h5>
+                    <p class="card-text">Receive an ATS compatibility score and specific suggestions to boost your resume.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
